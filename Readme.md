@@ -25,33 +25,34 @@ Git repo Url - https://github.com/keshavsinghal21/service-nagp-demo-py
 
 Api urls -
 
-GET endpoint:
-   fetch all the records from database. (4.224.148.33 - Loadbalaner service IP)
+GET endpoint: fetch all the records from database. (4.224.148.33 - Loadbalaner service IP)  
+
    ```
      http://4.224.148.33:8080/person
    ```
-    fetch records based on filter/query params
-    ```
-      http://4.224.148.33:8080/person?name=Keshav
-    ```
 
-POST endpoint:
-   create record in database, need to send below request body in this request
-    ```
-      http://4.224.148.33:8080/person/create
-    ```
+   GET endpoint: fetch records based on filter/query params  
+   
+   ```
+     http://4.224.148.33:8080/person?name=Keshav
+   ```
+
+POST endpoint: create record in database, need to send below request body in this request
+   
+   ```
+     http://4.224.148.33:8080/person/create
+   ```
 
     Request Body(json):
     
-      ```
         {
         "name": "Keshav",
         "city": "gurgaon",
         "age": 28,
         "technology": "Python"
         }
-        ```
----
+      
+
 
 ## K8 Manifest files Used
 
@@ -122,6 +123,9 @@ CREATE TABLE person_records (
 ```
 
 ## ACR
-pushed postgresql and python fastapi application image into ACR
-    App Image - ngdemoacr.azurecr.io/service-nagp-demo-py:1.0.0
-    DB image - ngdemoacr.azurecr.io/psql/postgres:16
+pushed postgresql and python fastapi application image into ACR  
+   * App Image - ngdemoacr.azurecr.io/service-nagp-demo-py:1.0.0
+   * DB image - ngdemoacr.azurecr.io/psql/postgres:16   
+      
+    
+    
