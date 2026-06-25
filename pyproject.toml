@@ -1,0 +1,36 @@
+
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "build>=1.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "service-nagp-demo-py"
+version = "1.0.0"
+description = "Service for demo"
+readme = "README.md"
+authors = [
+    { name = "Keshav Singhal", email = "singal.k0001@gmail.com" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi==0.133.0",
+    "uvicorn==0.42.0",
+    "psycopg2-binary==2.9.11",
+    "sqlalchemy==2.0.47",
+    "python-dotenv==1.1.1",
+    "pydantic==2.13.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = [
+    "coverage",
+    "build",
+    "wheel",
+    "setuptools",
+]
