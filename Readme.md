@@ -19,20 +19,30 @@ This project demonstrates of a Python FastAPI application and PostgreSQL databas
 * Environment-variable based configuration
 
 ---
+## Git Repo and Api end point
 
 Git repo Url - https://github.com/keshavsinghal21/service-nagp-demo-py
 
 Api urls -
 
 GET endpoint:
-    http://4.224.148.33:8080/person             - fetch all the records from database. (4.224.148.33 - Loadbalaner service IP)
-    http://4.224.148.33:8080/person?name=Keshav - fetch records based on filter/query params
+   fetch all the records from database. (4.224.148.33 - Loadbalaner service IP)
+   ```
+     http://4.224.148.33:8080/person
+   ```
+    fetch records based on filter/query params
+    ```
+      http://4.224.148.33:8080/person?name=Keshav
+    ```
 
 POST endpoint:
-    http://4.224.148.33:8080/person/create      - create record in database, need to send below request body in this request
-
+   create record in database, need to send below request body in this request
+    ```
+      http://4.224.148.33:8080/person/create
+    ```
 
     Request Body(json):
+    
       ```
         {
         "name": "Keshav",
@@ -41,9 +51,11 @@ POST endpoint:
         "technology": "Python"
         }
         ```
+---
 
 ## K8 Manifest files Used
 
+```text
    ── namespace.yaml
    ── db-secret.yaml
    ── db-pvc.yaml
@@ -53,8 +65,36 @@ POST endpoint:
    ── app-deployment.yaml
    ── app-service.yaml
    ── app-hpa.yaml
+```
+---
 
+## Application code Structure 
 
+```text
+.
+├── src
+│   ├── main.py
+│   │
+│   ├── api
+│   │   └── routes.py
+│   │
+│   ├── core
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   └── logging.py
+│   │
+│   ├── schemas
+│   │   └── person_schema.py
+│   │
+│   ├── services
+│   │   └── person_service.py
+│   │
+│   └
+├── Dockerfile
+├── pyproject.toml
+├── requirement.txt
+├── Readme.md
+```
 ---
 
 Used Tech below -
