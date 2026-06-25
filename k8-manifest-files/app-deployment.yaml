@@ -9,7 +9,7 @@ spec:
     type: RollingUpdate
     rollingUpdate:
       maxUnavailable: 0
-      maxSurge: 1
+      maxSurge: 100%
   selector:
     matchLabels:
       component: service-nagp-demo-py
@@ -47,8 +47,6 @@ spec:
             secretKeyRef:
               name: postgres-secret
               key: POSTGRES_DB
-        - name: DB_HOST
-          value: postgres-service
         - name: ENVIRONMENT
           value: dev  
         readinessProbe:
